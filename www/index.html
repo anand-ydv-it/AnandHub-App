@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ANAND HUB</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: #f8fafc; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+  .header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 16px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .header h1 { font-size: 19px; font-weight: bold; }
+  .coins { background: #facc15; color: #0f172a; padding: 5px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; }
+  .content { flex: 1; padding: 16px; overflow-y: auto; }
+  .greeting { font-size: 16px; font-weight: 600; color: #1e293b; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  .card { padding: 18px 14px; border-radius: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  .card:active { transform: scale(0.96); }
+  .card h3 { font-size: 16px; margin-bottom: 6px; color: #0f172a; }
+  .card p { font-size: 12px; color: #475569; }
+  .blue { background: #dbeafe; }
+  .green { background: #dcfce7; }
+  .yellow { background: #fef3c7; }
+  .pink { background: #fce7f3; }
+  .banner { background: linear-gradient(135deg, #1e40af, #3b82f6); color: white; padding: 18px; border-radius: 16px; margin-bottom: 16px; }
+  .banner h3 { font-size: 16px; margin-bottom: 5px; }
+  .banner p { font-size: 13px; color: #dbeafe; }
+  .screen-box { background: white; border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; display: none; margin-bottom: 20px; }
+  .screen-box h4 { color: #1e3a8a; margin-bottom: 10px; font-size: 16px; }
+  .quiz-btn { display: block; width: 100%; text-align: left; padding: 12px; margin-top: 8px; border: 1px solid #cbd5e1; border-radius: 10px; background: #f1f5f9; font-size: 14px; }
+  .admob { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 14px; text-align: center; font-size: 12px; font-weight: 600; color: #334155; }
+  .admob span { background: #16a34a; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; margin-right: 5px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>ANAND HUB</h1>
+  <div class="coins">🪙 <span id="coinCount">50</span></div>
+</div>
+
+<div class="content">
+  <div class="greeting">नमस्ते! आज आप क्या इस्तेमाल करेंगे?</div>
+
+  <div class="grid">
+    <div class="card blue" onclick="openTab('notes')">
+      <h3>📚 स्टडी नोट्स</h3>
+      <p>12th & कॉलेज VVI</p>
+    </div>
+    <div class="card green" onclick="openTab('quiz')">
+      <h3>🧠 डेली क्विज़</h3>
+      <p>खेलें और कॉइन जीतें</p>
+    </div>
+    <div class="card yellow" onclick="openTab('pdf')">
+      <h3>📄 PDF टूल्स</h3>
+      <p>फोटो से PDF बनाएं</p>
+    </div>
+    <div class="card pink" onclick="openTab('jobs')">
+      <h3>📢 जॉब अलर्ट</h3>
+      <p>रिजल्ट व एडमिट कार्ड</p>
+    </div>
+  </div>
+
+  <div class="banner" onclick="openTab('special')">
+    <h3>🔥 आज का स्पेशल: 5-Marks गेस पेपर</h3>
+    <p>परीक्षा के महत्वपूर्ण प्रश्न देखने के लिए टैप करें →</p>
+  </div>
+
+  <div id="outputBox" class="screen-box"></div>
+</div>
+
+<div class="admob">
+  <span>AD</span> Google AdMob Banner (कमाई क्षेत्र)
+</div>
+
+<script>
+  let coins = 50;
+  function addCoins(amount) {
+    coins += amount;
+    document.getElementById('coinCount').innerText = coins;
+  }
+
+  function openTab(tab) {
+    const box = document.getElementById('outputBox');
+    box.style.display = 'block';
+    if(tab === 'notes') {
+      box.innerHTML = `<h4>📚 स्टडी नोट्स (Class 12th & Sem 1)</h4>
+        <p style="font-size:14px; line-height:1.6; color:#334155;">• Physics: गॉस का प्रमेय (Gauss's Theorem)<br>• Maths: समाकलन (Integration) फॉर्मूला<br>• History: तुगलक वंश संक्षिप्त नोट्स</p>`;
+    } else if(tab === 'quiz') {
+      box.innerHTML = `<h4>🧠 आज का क्विज़ (+20 कॉइन)</h4>
+        <p style="font-size:14px; margin-bottom:8px;">प्रश्न: बल (Force) का SI मात्रक क्या है?</p>
+        <button class="quiz-btn" onclick="checkAns(true)">A) न्यूटन (Newton)</button>
+        <button class="quiz-btn" onclick="checkAns(false)">B) जूल (Joule)</button>`;
+    } else if(tab === 'pdf') {
+      box.innerHTML = `<h4>📄 इमेज से PDF टूल</h4>
+        <p style="font-size:14px; color:#334155;">जल्द ही यहाँ से आप गैलरी की फोटो को PDF में बदल सकेंगे।</p>`;
+    } else if(tab === 'jobs') {
+      box.innerHTML = `<h4>📢 लेटेस्ट अलर्ट</h4>
+        <p style="font-size:14px; line-height:1.6; color:#334155;">✅ एग्जाम फॉर्म भरने की तिथि अपडेट<br>✅ नया एडमिट कार्ड लिंक सक्रिय</p>`;
+    } else if(tab === 'special') {
+      addCoins(10);
+      box.innerHTML = `<h4>🔥 VVI गेस पेपर अनलॉक (+10 कॉइन!)</h4>
+        <p style="font-size:14px; color:#334155;">सभी विषयों के 5 अंकों वाले महत्वपूर्ण प्रश्नों की सूची खुल गई है।</p>`;
+    }
+  }
+
+  function checkAns(isCorrect) {
+    const box = document.getElementById('outputBox');
+    if(isCorrect) {
+      addCoins(20);
+      box.innerHTML = `<h4 style="color:#16a34a;">🎉 बिल्कुल सही जवाब!</h4>
+        <p style="font-size:14px;">आपको <b>+20 कॉइन</b> मिले हैं। कुल बैलेंस: ${coins} कॉइन।</p>`;
+    } else {
+      box.innerHTML = `<h4 style="color:#dc2626;">❌ गलत जवाब!</h4>
+        <p style="font-size:14px;">सही उत्तर <b>न्यूटन (Newton)</b> है।</p>`;
+    }
+  }
+</script>
+</body>
+</html>
