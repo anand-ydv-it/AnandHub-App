@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Navprabhat Classes</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: #0d0d0d;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .top-tabs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #161616;
+    padding: 12px 10px 10px;
+    border-bottom: 1px solid #262626;
+    gap: 6px;
+  }
+  .top-tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px 4px;
+    border-radius: 14px;
+    border: 1.5px solid #262626;
+    background: #1c1c1c;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .top-tab.active {
+    border-color: #eab308;
+    background: rgba(234, 179, 8, 0.16);
+  }
+  .top-tab .icon {
+    font-size: 18px;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .top-tab span {
+    font-size: 11px;
+    font-weight: 700;
+    color: #d4d4d8;
+    display: block;
+    white-space: nowrap;
+  }
+  .top-tab.active span {
+    color: #facc15;
+  }
+  .content {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    padding-bottom: 95px;
+  }
+  .content::-webkit-scrollbar {
+    display: none;
+  }
+  .carousel {
+    display: flex;
+    overflow-x: auto;
+    gap: 14px;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+  }
+  .carousel::-webkit-scrollbar {
+    display: none;
+  }
+  .course-banner {
+    min-width: 90%;
+    border-radius: 22px;
+    padding: 18px;
+    scroll-snap-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  }
+  .bg-blue {
+    background: linear-gradient(145deg, #1d4ed8, #0f172a);
+  }
+  .bg-emerald {
+    background: linear-gradient(145deg, #047857, #064e3b);
+  }
+  .bg-purple {
+    background: linear-gradient(145deg, #6d28d9, #1e1b4b);
+  }
+  .banner-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .badge-red {
+    background: #ef4444;
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+  .contact-chip {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: #4ade80;
+    font-weight: bold;
+  }
+  .course-title {
+    font-size: 24px;
+    font-weight: 900;
+    color: #facc15;
+    margin: 10px 0 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .course-sub {
+    background: #eab308;
+    color: #000;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .validity-strip {
+    background: #dc2626;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .features-list {
+    font-size: 12.5px;
+    color: #f1f5f9;
+    line-height: 1.75;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .banner-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 12px;
+  }
+  .price-box .now {
+    font-size: 20px;
+    font-weight: 900;
+    color: #4ade80;
+  }
+  .price-box .old {
+    font-size: 12px;
+    color: #94a3b8;
+    text-decoration: line-through;
+    margin-left: 6px;
+  }
+  .buy-btn {
+    background: #eab308;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 24px;
+    font-weight: 900;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.35);
+  }
+  .buy-btn:active {
+    transform: scale(0.95);
+  }
+  .free-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .free-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 18px;
+    padding: 16px 8px 14px;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+  }
+  .free-card:active {
+    transform: scale(0.95);
+  }
+  .free-tag {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(34, 197, 94, 0.18);
+    color: #4ade80;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .free-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    margin: 8px auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    background: #262626;
+  }
+  .free-card h4 {
+    font-size: 13px;
+    color: #ffffff;
+    margin-bottom: 3px;
+  }
+  .free-card p {
+    font-size: 10px;
+    color: #a1a1aa;
+  }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 0 10px;
+  }
+  .section-head h3 {
+    font-size: 16px;
+    color: #facc15;
+  }
+  .admin-btn {
+    background: #262626;
+    color: #facc15;
+    border: 1px solid #eab308;
+    padding: 5px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .dark-box {
+    background: #1a1a1a;
+    border: 1px solid #2e2e2e;
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .input {
+    width: 100%;
+    padding: 11px;
+    margin: 6px 0;
+    background: #0f0f0f;
+    border: 1px solid #3f3f46;
+    color: white;
+    border-radius: 10px;
+    font-size: 13px;
+    outline: none;
+  }
+  .input:focus {
+    border-color: #eab308;
+  }
+  .list-item {
+    background: #242424;
+    padding: 14px;
+    border-radius: 14px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #eab308;
+  }
+  .quiz-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #262626;
+    color: white;
+    border: 1px solid #3f3f46;
+    padding: 11px;
+    border-radius: 10px;
+    margin-top: 8px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: #161616;
+    border-top: 1px solid #262626;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 8px 0 10px;
+    z-index: 100;
+  }
+  .nav-item {
+    text-align: center;
+    color: #a1a1aa;
+    font-size: 10px;
+    cursor: pointer;
+    flex: 1;
+  }
+  .nav-item.active {
+    color: #facc15;
+    font-weight: bold;
+  }
+  .nav-item span {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 2px;
+  }
+  .center-play {
+    background: #eab308;
+    color: #000;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin: -22px auto 3px;
+    box-shadow: 0 4px 15px rgba(234, 179, 8, 0.45);
+    font-weight: bold;
+  }
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  .modal-card {
+    background: #1c1c1c;
+    border: 1px solid #eab308;
+    border-radius: 20px;
+    padding: 20px;
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-tabs">
+  <div class="top-tab active" onclick="switchTop('home', this)">
+    <span class="icon">🎓</span>
+    <span>Navprabhat</span>
+  </div>
+  <div class="top-tab" onclick="switchTop('courses', this)">
+    <span class="icon">⭐</span>
+    <span>New Courses</span>
+  </div>
+  <div class="top-tab" onclick="switchTop('tests', this)">
+    <span class="icon">☑️</span>
+    <span>NP Tests</span>
+  </div>
+  <div class="top-tab" onclick="switchTop('books', this)">
+    <span class="icon">📖</span>
+    <span>NP Books</span>
+  </div>
+</div>
+
+<div class="content">
+  <div class="carousel" id="courseCarousel">
+    <div class="course-banner bg-blue">
+      <div class="banner-top">
+        <span class="badge-red">MATHS & ALL SUBJECTS</span>
+        <span class="contact-chip">📞 Navprabhat</span>
+      </div>
+      <div class="course-title">TARGET VOD BATCH</div>
+      <div class="course-sub">PRE + MAINS • ALL GOVT & BOARD EXAMS</div><br>
+      <div class="validity-strip">VALIDITY - LIFETIME</div>
+      <div class="features-list">
+        ➤ 350+ RECORDED & LIVE CLASSES<br>
+        ➤ DIGITAL BOARD PDF NOTES<br>
+        ➤ DAILY CLASS WISE TEST & DOUBT GROUP
+      </div>
+      <div class="banner-footer">
+        <div class="price-box"><span class="now">₹499</span><span class="old">₹1999</span></div>
+        <button class="buy-btn" onclick="openBuyModal('TARGET VOD BATCH', '499')">Buy now →</button>
+      </div>
+    </div>
+
+    <div class="course-banner bg-emerald">
+      <div class="banner-top">
+        <span class="badge-red" style="background:#eab308; color:#000;">ZERO TO HERO 4.0</span>
+        <span class="contact-chip">🔥 NEW BATCH</span>
+      </div>
+      <div class="course-title" style="color:#fff;">FOUNDATION BATCH</div>
+      <div class="course-sub">BASIC TO ADVANCE LEVEL</div><br>
+      <div class="validity-strip">VALIDITY - 2 YEARS</div>
+      <div class="features-list">
+        ➤ COMPLETE SYLLABUS COVERAGE<br>
+        ➤ CHAPTER WISE PRACTICE SHEETS<br>
+        ➤ WEEKLY ALL INDIA RANK TEST
+      </div>
+      <div class="banner-footer">
+        <div class="price-box"><span class="now">₹299</span><span class="old">₹1499</span></div>
+        <button class="buy-btn" onclick="openBuyModal('FOUNDATION BATCH 4.0', '299')">Buy now →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="free-grid">
+    <div class="free-card" onclick="showFreeContent('quiz')">
+      <span class="free-tag">Free</span>
+      <div class="free-icon" style="color:#4ade80;">❓</div>
+      <h4>Daily Quiz</h4>
+      <p>Increases Speed</p>
+    </div>
+    <div class="free-card" onclick="showFreeContent('aitest')">
+      <span class="free-tag">Free</span>
+      <div class="free-icon" style="color:#c084fc;">✨</div>
+      <h4>AI Test</h4>
+      <p>New Version 2.0</p>
+    </div>
+    <div class="free-card" onclick="showFreeContent('ca')">
+      <span class="free-tag">Free</span>
+      <div class="free-icon" style="color:#fb923c;">📅</div>
+      <h4>Current Affairs</h4>
+      <p>Today Updates</p>
+    </div>
+  </div>
+
+  <div id="searchBox" style="display:none; margin-bottom:12px;">
+    <input type="text" id="searchInput" class="input" placeholder="🔍 कोर्स, बुक या टेस्ट खोजें..." onkeyup="filterContent()">
+  </div>
+
+  <div class="section-head">
+    <h3>🕒 My Courses & Study Material</h3>
+    <button class="admin-btn" onclick="toggleAdminBox()">🔒 Admin</button>
+  </div>
+
+  <div id="adminLoginBox" class="dark-box" style="display:none;">
+    <h4 style="color:#facc15; margin-bottom:6px;">🔐 Navprabhat Teacher Login</h4>
+    <input type="password" id="adminPassword" class="input" placeholder="पासवर्ड डालें (anand123)">
+    <button class="buy-btn" style="width:100%; margin-top:8px;" onclick="loginAdmin()">डैशबोर्ड खोलें</button>
+  </div>
+
+  <div id="adminDashboard" class="dark-box" style="display:none; border-color:#4ade80;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h4 style="color:#4ade80;">✅ एडमिन पैनल (नया कंटेंट जोड़ें)</h4>
+      <button onclick="logoutAdmin()" style="background:#ef4444; color:white; border:none; padding:3px 8px; border-radius:6px; font-size:11px;">बंद करें</button>
+    </div>
+    <select id="itemType" class="input">
+      <option value="batch">🔥 नया कोर्स बैच बैनर जोड़ें</option>
+      <option value="books">📖 NP Books / PDF नोट्स जोड़ें</option>
+      <option value="tests">☑️ NP Test / क्विज़ प्रश्न जोड़ें</option>
+    </select>
+    <input type="text" id="itemTitle" class="input" placeholder="शीर्षक (जैसे: Maths Special या Physics Notes)">
+    <input type="text" id="itemDesc" class="input" placeholder="विवरण या फीस (जैसे: ₹399 • 200+ Classes)">
+    <input type="text" id="itemLink" class="input" placeholder="वीडियो लिंक / PDF लिंक / सही उत्तर">
+    <button class="buy-btn" style="width:100%; background:#4ade80; margin-top:8px;" onclick="addNewContent()">🚀 ऐप में तुरंत जोड़ें</button>
+  </div>
+
+  <div id="mainFeed" class="dark-box"></div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="resetHome()"><span>🏠</span>Home</div>
+  <div class="nav-item" onclick="toggleSearch()"><span>🔍</span>Search</div>
+  <div class="nav-item" onclick="renderList('myCourses')"><div class="center-play">▶</div>All Courses</div>
+  <div class="nav-item" onclick="renderList('books')"><span>⬇️</span>Downloads</div>
+  <div class="nav-item" onclick="toggleAdminBox()"><span>👤</span>Admin</div>
+</div>
+
+<div class="modal" id="buyModal">
+  <div class="modal-card">
+    <h3 style="color:#facc15; margin-bottom:6px;" id="modalCourseName">Batch Name</h3>
+    <p style="font-size:13px; color:#cbd5e1; margin-bottom:12px;">Navprabhat Classes Official Enrollment</p>
+    <div style="background:#262626; padding:12px; border-radius:12px; margin-bottom:14px;">
+      <p style="font-size:12px; color:#94a3b8;">कोर्स फीस:</p>
+      <h2 style="color:#4ade80; font-size:26px;" id="modalCoursePrice">₹499</h2>
+    </div>
+    <button class="buy-btn" style="width:100%; margin-bottom:8px;" onclick="confirmEnroll()">✅ अभी एनरोल करें (My Courses में जोड़ें)</button>
+    <button onclick="closeModal()" style="background:transparent; color:#94a3b8; border:none; font-size:13px; padding:6px;">बंद करें</button>
+  </div>
+</div>
+
+<script>
+  var defaultData = {
+    myCourses: [
+      { title: "Free Demo Class - All Subjects", desc: "डेमो वीडियो और सिलेबस परिचय", link: "Demo Video Ready" }
+    ],
+    books: [
+      { title: "Class 12th & Competitive Maths Formula Book", desc: "Complete PDF • 120 Pages", link: "PDF Opened" },
+      { title: "General Science Capsule Notes", desc: "Physics, Chemistry, Biology VVI", link: "PDF Opened" }
+    ],
+    tests: [
+      { title: "SSC & Railway Mock Test - 01", desc: "25 Questions • 20 Mins", link: "सही उत्तर: न्यूटन (Newton)" },
+      { title: "Bihar Board & GK Special Test", desc: "30 Questions • Live Rank", link: "सही उत्तर: 26 जनवरी 1950" }
+    ]
+  };
+
+  var saved = localStorage.getItem('navprabhat_db');
+  var appData = saved ? JSON.parse(saved) : defaultData;
+
+  function saveDB() {
+    localStorage.setItem('navprabhat_db', JSON.stringify(appData));
+  }
+
+  var selectedCourse = null;
+
+  function openBuyModal(name, price) {
+    selectedCourse = { title: name, desc: "Enrolled Batch • Lifetime Validity", link: "Batch Unlocked" };
+    document.getElementById('modalCourseName').innerText = name;
+    document.getElementById('modalCoursePrice').innerText = "₹" + price;
+    document.getElementById('buyModal').style.display = 'flex';
+  }
+
+  function closeModal() {
+    document.getElementById('buyModal').style.display = 'none';
+  }
+
+  function confirmEnroll() {
+    if (selectedCourse) {
+      appData.myCourses.unshift(selectedCourse);
+      saveDB();
+      closeModal();
+      alert("🎉 बधाई हो! कोर्स आपके My Courses में जुड़ गया है।");
+      renderList('myCourses');
+    }
+  }
+
+  function switchTop(tab, el) {
+    var tabs = document.querySelectorAll('.top-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].classList.remove('active');
+    }
+    el.classList.add('active');
+    if (tab === 'home' || tab === 'courses') renderList('myCourses');
+    if (tab === 'tests') renderList('tests');
+    if (tab === 'books') renderList('books');
+  }
+
+  function showFreeContent(type) {
+    var feed = document.getElementById('mainFeed');
+    if (type === 'quiz') {
+      feed.innerHTML = '<h4 style="color:#4ade80; margin-bottom:8px;">❓ Today Free Daily Quiz</h4>' +
+        '<p style="font-size:13.5px; margin-bottom:8px;">प्रश्न: बल (Force) का SI मात्रक क्या होता है?</p>' +
+        '<button class="quiz-opt" onclick="alert('🎉 बिल्कुल सही जवाब! (+10 XP)')">A) न्यूटन (Newton)</button>' +
+        '<button class="quiz-opt" onclick="alert('❌ गलत उत्तर! सही जवाब न्यूटन है।')">B) जूल (Joule)</button>' +
+        '<button class="quiz-opt" onclick="alert('❌ गलत उत्तर! सही जवाब न्यूटन है।')">C) पास्कल (Pascal)</button>';
+    } else if (type === 'aitest') {
+      renderList('tests');
+    } else {
+      feed.innerHTML = '<h4 style="color:#fb923c; margin-bottom:8px;">📅 Today Current Affairs</h4>' +
+        '<div class="list-item" style="display:block;">' +
+        '<strong style="font-size:13px;">1. राष्ट्रीय एवं अंतर्राष्ट्रीय मुख्य समाचार</strong>' +
+        '<p style="font-size:12px; color:#a1a1aa; margin-top:4px;">आज के सभी परीक्षा उपयोगी वन-लाइनर प्रश्न अपडेट कर दिए गए हैं।</p>' +
+        '</div>';
+    }
+  }
+
+  function renderList(category) {
+    var feed = document.getElementById('mainFeed');
+    var list = appData[category] || appData.myCourses;
+    var heading = category === 'books' ? '📖 NP Books & PDF Notes' : (category === 'tests' ? '☑️ NP Live Test Series' : '🎓 My Active Courses');
+
+    var html = '<h4 style="color:#facc15; margin-bottom:8px;">' + heading + '</h4>';
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      html += '<div class="list-item">' +
+        '<div style="padding-right:10px;">' +
+        '<strong style="font-size:14px; color:#fff;">' + item.title + '</strong>' +
+        '<p style="font-size:11.5px; color:#a1a1aa; margin-top:3px;">' + item.desc + '</p>' +
+        '</div>' +
+        '<button class="buy-btn" style="padding:6px 14px; font-size:11px; white-space:nowrap;" onclick="alert('खुल रहा है: ' + item.title + ' - ' + item.link + '')">खोलें →</button>' +
+        '</div>';
+    }
+    feed.innerHTML = html;
+  }
+
+  function toggleAdminBox() {
+    var box = document.getElementById('adminLoginBox');
+    box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function loginAdmin() {
+    if (document.getElementById('adminPassword').value === "anand123") {
+      document.getElementById('adminLoginBox').style.display = 'none';
+      document.getElementById('adminDashboard').style.display = 'block';
+    } else {
+      alert("❌ गलत पासवर्ड! (पासवर्ड: anand123)");
+    }
+  }
+
+  function logoutAdmin() {
+    document.getElementById('adminDashboard').style.display = 'none';
+  }
+
+  function addNewContent() {
+    var type = document.getElementById('itemType').value;
+    var title = document.getElementById('itemTitle').value;
+    var desc = document.getElementById('itemDesc').value || "Navprabhat Special";
+    var link = document.getElementById('itemLink').value || "Available Now";
+
+    if (!title) return alert("कृपया शीर्षक लिखें!");
+
+    if (type === 'batch') {
+      var carousel = document.getElementById('courseCarousel');
+      var newCard = document.createElement('div');
+      newCard.className = 'course-banner bg-purple';
+      newCard.innerHTML = '<div class="banner-top"><span class="badge-red">NEW LAUNCH</span><span class="contact-chip">📞 Navprabhat</span></div>' +
+        '<div class="course-title">' + title + '</div>' +
+        '<div class="course-sub">' + desc + '</div><br>' +
+        '<div class="validity-strip">VALIDITY - LIFETIME</div>' +
+        '<div class="features-list">➤ LIVE + RECORDED CLASSES<br>➤ PDF NOTES & TEST SERIES</div>' +
+        '<div class="banner-footer">' +
+        '<div class="price-box"><span class="now">SPECIAL</span></div>' +
+        '<button class="buy-btn" onclick="openBuyModal('' + title + '', '399')">Buy now →</button>' +
+        '</div>';
+      carousel.insertBefore(newCard, carousel.firstChild);
+      appData.myCourses.unshift({ title: title, desc: desc, link: link });
+    } else if (type === 'books') {
+      appData.books.unshift({ title: title, desc: desc, link: link });
+    } else {
+      appData.tests.unshift({ title: title, desc: desc, link: link });
+    }
+
+    saveDB();
+    alert("✅ " + title + " सफलतापूर्वक ऐप में जुड़ गया है!");
+    document.getElementById('itemTitle').value = "";
+    document.getElementById('itemDesc').value = "";
+    document.getElementById('itemLink').value = "";
+    renderList(type === 'batch' ? 'myCourses' : type);
+  }
+
+  function toggleSearch() {
+    var sb = document.getElementById('searchBox');
+    sb.style.display = sb.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function filterContent() {
+    var q = document.getElementById('searchInput').value.toLowerCase();
+    var all = appData.myCourses.concat(appData.books, appData.tests);
+    var filtered = all.filter(function(i) { return i.title.toLowerCase().indexOf(q) !== -1; });
+    var feed = document.getElementById('mainFeed');
+    var html = '<h4 style="color:#facc15; margin-bottom:8px;">🔍 Search Results (' + filtered.length + ')</h4>';
+    for (var i = 0; i < filtered.length; i++) {
+      html += '<div class="list-item"><div><strong>' + filtered[i].title + '</strong><p style="font-size:11px; color:#a1a1aa;">' + filtered[i].desc + '</p></div></div>';
+    }
+    feed.innerHTML = html;
+  }
+
+  function resetHome() {
+    document.getElementById('searchBox').style.display = 'none';
+    renderList('myCourses');
+  }
+
+  renderList('myCourses');
+</script>
+</body>
+    </html>
